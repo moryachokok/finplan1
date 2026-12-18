@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Финплан">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Личный калькулятор распределения зарплаты, обязательных платежей и накоплений.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>Мой финансовый план</title>
+<style>
+:root{color-scheme:dark;--bg:#101217;--panel:#1a1e27;--line:#303644;--muted:#aab2c0;--text:#f4f6fa;--accent:#b6e3c2;--warn:#ffcf8a;--bad:#ff9696}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));max-width:680px;margin-inline:auto}
+header{padding:24px 2px 14px}h1{font-size:26px;margin:0 0 6px}p{color:var(--muted);line-height:1.45;margin:6px 0 16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.section{font-size:17px;font-weight:700;margin:0 0 14px}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}input{width:100%;background:#11151c;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text);font-size:17px;outline:none}input:focus{border-color:var(--accent)}input,button{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}.btn:active{transform:scale(.99)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{width:100%;border:0;border-radius:13px;padding:15px;font-size:16px;font-weight:700;background:var(--accent);color:#142019;margin-top:8px}.result{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center}.result:last-child{border:0}.result span{color:var(--muted);font-size:14px}.result strong{text-align:right;font-variant-numeric:tabular-nums}.big{font-size:28px;color:var(--accent);font-weight:750}.good{color:var(--accent)}.bad{color:var(--bad)}.hint{font-size:12px;color:var(--muted);line-height:1.45}.pill{display:inline-block;background:#26332c;color:var(--accent);padding:5px 9px;border-radius:20px;font-size:12px;margin-bottom:8px}.actions{display:flex;gap:10px}.secondary{background:#2b303b;color:var(--text)}
+</style></head>
+<body>
+<header><span class="pill">Личный бюджет</span><h1>Мой финансовый план</h1><p>Введи обе выплаты — калькулятор распределит обязательные платежи пропорционально доходу и покажет остаток.</p><p class="hint">Чтобы установить: открой эту страницу в Safari → «Поделиться» → «На экран Домой».</p></header>
+<section class="card"><h2 class="section">1. Зарплата</h2><div class="grid"><div class="field"><label for="pay1">Первая выплата, ₽</label><input id="pay1" type="number" inputmode="decimal" min="0" value="30000"></div><div class="field"><label for="pay2">Вторая выплата, ₽</label><input id="pay2" type="number" inputmode="decimal" min="0" value="50000"></div></div></section>
+<section class="card"><h2 class="section">2. Обязательства и цели</h2><div class="field"><label for="mandatory">Обязательные платежи по долгам за месяц, ₽</label><input id="mandatory" type="number" inputmode="decimal" min="0" value="27520"></div><div class="field"><label for="extra">Дополнительно на досрочное погашение за месяц, ₽</label><input id="extra" type="number" inputmode="decimal" min="0" value="5000"></div><div class="field"><label for="savings">В накопления за месяц, ₽</label><input id="savings" type="number" inputmode="decimal" min="0" value="1000"></div></section>
+<section class="card"><h2 class="section">3. Результат распределения</h2><div class="result"><span>Общий доход</span><strong id="income">—</strong></div><div class="result"><span>Отложить на обязательные платежи с первой выплаты</span><strong id="m1">—</strong></div><div class="result"><span>Отложить на обязательные платежи со второй выплаты</span><strong id="m2">—</strong></div><div class="result"><span>Досрочное погашение</span><strong id="ex">—</strong></div><div class="result"><span>Накопления</span><strong id="sav">—</strong></div><div class="result"><span>Остаток после этих распределений</span><strong class="big" id="left">—</strong></div><p class="hint" id="status">Из остатка оплачиваются жильё, еда, транспорт, связь и остальные повседневные расходы.</p></section>
+<section class="card"><h2 class="section">4. Как распределить каждую выплату</h2><div class="result"><span>С первой выплаты останется</span><strong id="left1">—</strong></div><div class="result"><span>Со второй выплаты останется</span><strong id="left2">—</strong></div><p class="hint">Деньги на обязательные платежи лучше сразу переводить на отдельный счёт или копилку, чтобы случайно их не потратить.</p></section>
+<div class="actions"><button class="btn" id="reset" type="button">Сбросить значения</button></div><p class="hint">Расчёт не учитывает даты списаний и проценты по кредитам. Проверь, чтобы отложенные суммы поступили на нужные счета до дат платежей. Если браузер разрешает хранение данных, значения сохраняются на этом устройстве; иначе расчёты всё равно работают, но введённые значения не запоминаются.</p>
+<script>
+const ids=['pay1','pay2','mandatory','extra','savings'];const el=id=>document.getElementById(id);const num=id=>Math.max(0,Number(el(id).value)||0);const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+function calc(){const a=num('pay1'),b=num('pay2'),t=a+b,m=num('mandatory'),x=num('extra'),s=num('savings');let m1=t?m*a/t:0,m2=t?m-m1:0;el('income').textContent=fmt(t);el('m1').textContent=fmt(m1);el('m2').textContent=fmt(m2);el('ex').textContent=fmt(x);el('sav').textContent=fmt(s);let remain=t-m-x-s;el('left').textContent=fmt(remain);el('left').className='big '+(remain<0?'bad':'good');el('left1').textContent=fmt(a-m1-(t?x*a/t:0)-(t?s*a/t:0));el('left2').textContent=fmt(b-m2-(t?x*b/t:0)-(t?s*b/t:0));el('status').textContent=remain<0?'План превышает доход на '+fmt(-remain)+'. Уменьши досрочное погашение или накопления.':'Из остатка оплачиваются жильё, еда, транспорт, связь и остальные повседневные расходы.';ids.forEach(id=>localStorage.setItem('finance_'+id,el(id).value));}
+// Хранилище может быть недоступно при открытии HTML из приложения «Файлы» на iPhone.
+// В этом случае калькулятор продолжает работать, просто без запоминания введённых значений.
+let storageAvailable = true;
+try { const testKey='finance_storage_test'; localStorage.setItem(testKey,'1'); localStorage.removeItem(testKey); }
+catch (e) { storageAvailable = false; }
+ids.forEach(id=>{
+  if (storageAvailable) {
+    try { const saved=localStorage.getItem('finance_'+id); if(saved!==null) el(id).value=saved; }
+    catch (e) { storageAvailable = false; }
+  }
+  el(id).addEventListener('input',calc);
+});
+el('reset').addEventListener('click',()=>{
+  ['30000','50000','27520','5000','1000'].forEach((v,i)=>{
+    el(ids[i]).value=v;
+    if (storageAvailable) { try { localStorage.removeItem('finance_'+ids[i]); } catch (e) { storageAvailable=false; } }
+  });
+  calc();
+});
+calc();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script></body></html>
